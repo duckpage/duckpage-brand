@@ -1,0 +1,57 @@
+/*
+ * The brand's core CSS in one import: the colours, the forge field, the type settings and the
+ * handful of helpers that pieces are built from. Import it, then use the tokens.
+ *
+ *   @import 'malleus-brand/css/brand.css';
+ */
+@import './colors.css';
+@import './type.css';
+
+/* Grounds. Communications are ink or paper by default; nothing else is a ground. */
+.ground-ink {
+	background-color: var(--brand-ink);
+	color: var(--brand-paper);
+}
+
+.ground-paper {
+	background-color: var(--brand-paper);
+	color: var(--brand-ink);
+}
+
+/* The forge field: the mark and the app icon only. */
+.forge-field {
+	background-image: var(--forge);
+	background-color: var(--brand-blue);
+}
+
+.forge-tile {
+	background-image: var(--forge-tile);
+	background-color: var(--brand-blue);
+	border-radius: 12.7%;
+}
+
+/* Inks per ground. */
+.on-ink {
+	color: var(--brand-paper);
+}
+
+.on-ink-muted {
+	color: var(--brand-spark-light);
+}
+
+.on-paper {
+	color: var(--brand-ink);
+}
+
+/* The mark as a mask, tinted by the current text colour — for stamps and one-colour use. */
+.brand-mark-mask {
+	display: inline-block;
+	aspect-ratio: 765 / 521;
+	background-color: currentColor;
+	mask: url('../logo/svg/mark/mark-mono.svg') center / contain no-repeat;
+}
+
+/* Clear space around the mark and the lockups: 25% of their height, nothing else inside it. */
+.brand-clearspace {
+	padding: 0.25em;
+}

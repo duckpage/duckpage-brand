@@ -1,0 +1,34 @@
+{
+	"name": "@duckpage/brand",
+	"version": "0.1.0",
+	"description": "Brand assets for the projects of Duckpage: one folder per brand, one book per brand, one build",
+	"license": "CC-BY-NC-4.0 AND MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/duckpage/duckpage-brand.git"
+	},
+	"files": [
+		"BRAND-USAGE.md",
+		"brands/*/css/*.css",
+		"brands/*/css/LICENSE",
+		"brands/*/logo/**/*.svg"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"exports": {
+		"./*": "./*"
+	},
+	"type": "module",
+	"scripts": {
+		"build": "node brands/malleus/scripts/build-logos.mjs",
+		"preview": "python3 -m http.server 8000",
+		"format": "prettier --write .",
+		"lint": "prettier --check ."
+	},
+	"devDependencies": {
+		"potrace": "2.1.8",
+		"prettier": "3.8.3",
+		"sharp": "0.35.5"
+	}
+}

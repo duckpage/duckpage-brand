@@ -1,0 +1,96 @@
+/*
+ * The brand's colours, for everything it makes: the logo, posts and posters, boards, swag and the site.
+ * The values come from the master renders in assets/source/ and are the same ones the SVGs are built
+ * with (scripts/build-logos.mjs), so the CSS and the artwork never drift apart.
+ *
+ * Two fields, four marks, one accent:
+ *   ink and paper   the two grounds
+ *   blue, violet, pink, spark   the forge field and the type on it
+ */
+:root {
+	/* the two grounds */
+	--brand-ink: #080628;
+	--brand-paper: #f7f5f2;
+	--brand-white: #ffffff;
+
+	/* the forge: indigo at its quiet end, violet through the middle, magenta at the strike */
+	--brand-blue: #4635c1;
+	--brand-violet: #6c32ac;
+	--brand-pink: #c62c7b;
+	--brand-spark: #6a61db; /* the tagline, on ink */
+	--brand-spark-ink: #4a40c0; /* the tagline, on paper */
+	--brand-spark-light: #9a96ea; /* running text on ink, 7.4:1 */
+
+	/* indigo, the field's base, from 50 to 950 */
+	--indigo-50: #eeecfb;
+	--indigo-100: #ddd9f6;
+	--indigo-200: #bbb3ed;
+	--indigo-300: #998de3;
+	--indigo-400: #7767d4;
+	--indigo-500: #5b48cb;
+	--indigo-600: #4635c1;
+	--indigo-700: #362a9b;
+	--indigo-800: #291f76;
+	--indigo-900: #1d1553;
+	--indigo-950: #120d33;
+
+	/* magenta, the strike, from 50 to 950 */
+	--magenta-50: #fdebf3;
+	--magenta-100: #fbd7e7;
+	--magenta-200: #f6aecc;
+	--magenta-300: #ef83b0;
+	--magenta-400: #e35693;
+	--magenta-500: #d23a85;
+	--magenta-600: #c62c7b;
+	--magenta-700: #a0205f;
+	--magenta-800: #7a1748;
+	--magenta-900: #550f32;
+	--magenta-950: #32081d;
+
+	/* neutral, tinted towards the ink so greys sit next to it without going blue */
+	--neutral-0: #ffffff;
+	--neutral-50: #f7f5f2;
+	--neutral-100: #edeae6;
+	--neutral-200: #d8d4ce;
+	--neutral-300: #b6b1aa;
+	--neutral-400: #8c8781;
+	--neutral-500: #6a6660;
+	--neutral-600: #4c4950;
+	--neutral-700: #34313f;
+	--neutral-800: #211f31;
+	--neutral-900: #14122a;
+	--neutral-950: #080628;
+
+	/*
+	 * The forge field. It belongs to the mark and to the app icon, never to a ground or to type.
+	 * --forge is the square app icon: an ellipse of 83.3% from the bottom-right corner.
+	 * --forge-tile is the mark: the same run stretched over the tile, 93% of its box.
+	 */
+	--forge: radial-gradient(
+		ellipse 83.3% 83.3% at 100% 100%,
+		#c42c7c 0%,
+		#b62d83 15%,
+		#a12e90 30%,
+		#8d3099 45%,
+		#7a31a4 60%,
+		#6833af 75%,
+		#5734b9 90%,
+		#4635c1 100%
+	);
+	--forge-tile: radial-gradient(
+		ellipse 93% 93% at 100% 100%,
+		#c42c7c 0%,
+		#b62d83 15%,
+		#a12e90 30%,
+		#8d3099 45%,
+		#7a31a4 60%,
+		#6833af 75%,
+		#5734b9 90%,
+		#4635c1 100%
+	);
+
+	/* the logotype's two inks */
+	--wordmark-ink: var(--brand-pink);
+	--tagline-ink: var(--brand-spark);
+	--tagline-ink-light: var(--brand-spark-ink);
+}

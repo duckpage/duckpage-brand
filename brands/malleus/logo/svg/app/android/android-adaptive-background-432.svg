@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+<defs>
+<radialGradient id="forgeFull" gradientUnits="userSpaceOnUse" cx="1020" cy="1020" r="850"><stop offset="0" stop-color="#c42c7c"/><stop offset="0.15" stop-color="#b62d83"/><stop offset="0.3" stop-color="#a12e90"/><stop offset="0.45" stop-color="#8d3099"/><stop offset="0.6" stop-color="#7a31a4"/><stop offset="0.75" stop-color="#6833af"/><stop offset="0.9" stop-color="#5734b9"/><stop offset="1" stop-color="#4635c1"/></radialGradient>
+</defs>
+<rect width="432" height="432" fill="url(#forgeFull)"/>
+</svg>

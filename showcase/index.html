@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Duckpage brand</title>
+		<link rel="icon" href="../brands/malleus/logo/svg/app/web/favicon.svg" />
+		<style>
+			:root {
+				--ink: #080628;
+				--paper: #f7f5f2;
+				--pink: #c62c7b;
+				--spark: #6a61db;
+				--spark-light: #9a96ea;
+
+				--bg: var(--paper);
+				--fg: var(--ink);
+				--muted: #6a6660;
+				--line: rgb(8 6 40 / 0.12);
+				--card: #ffffff;
+				--sunken: #edeae6;
+
+				--sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+				--mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+				--pad: clamp(20px, 4vw, 64px);
+				--radius: 18px;
+			}
+
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme='light']) {
+					--bg: var(--ink);
+					--fg: var(--paper);
+					--muted: var(--spark-light);
+					--line: rgb(247 245 242 / 0.14);
+					--card: #13102f;
+					--sunken: #0d0a24;
+				}
+			}
+
+			:root[data-theme='dark'] {
+				--bg: var(--ink);
+				--fg: var(--paper);
+				--muted: var(--spark-light);
+				--line: rgb(247 245 242 / 0.14);
+				--card: #13102f;
+				--sunken: #0d0a24;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--fg);
+				font-family: var(--sans);
+				font-size: 17px;
+				line-height: 1.55;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			a {
+				color: inherit;
+				text-underline-offset: 0.2em;
+				text-decoration-color: var(--pink);
+			}
+
+			img {
+				max-width: 100%;
+				display: block;
+			}
+
+			code {
+				font-family: var(--mono);
+				font-size: 0.84em;
+			}
+
+			.wrap {
+				width: min(1180px, 100%);
+				margin: 0 auto;
+				padding: 0 var(--pad);
+			}
+
+			header.top {
+				position: sticky;
+				top: 0;
+				z-index: 10;
+				backdrop-filter: blur(10px);
+				background: color-mix(in srgb, var(--bg) 85%, transparent);
+				border-bottom: 1px solid var(--line);
+			}
+
+			header.top .wrap {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 24px;
+				min-height: 68px;
+			}
+
+			.house {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				font-family: var(--mono);
+				font-size: 12px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+
+			.house strong {
+				font-family: var(--sans);
+				font-size: 17px;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+				text-transform: lowercase;
+				color: var(--fg);
+			}
+
+			nav {
+				display: flex;
+				gap: 20px;
+				flex-wrap: wrap;
+				font-family: var(--mono);
+				font-size: 12px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+			}
+
+			nav a {
+				text-decoration: none;
+				color: var(--muted);
+			}
+
+			nav a:hover {
+				color: var(--fg);
+			}
+
+			.theme {
+				border: 1px solid var(--line);
+				background: transparent;
+				color: var(--fg);
+				border-radius: 999px;
+				padding: 6px 12px;
+				font-family: var(--mono);
+				font-size: 11px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				cursor: pointer;
+			}
+
+			.hero {
+				padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 80px);
+			}
+
+			.kicker {
+				font-family: var(--mono);
+				font-size: 12px;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--pink);
+				margin: 0 0 18px;
+			}
+
+			h1 {
+				font-size: clamp(34px, 5.6vw, 68px);
+				line-height: 0.98;
+				letter-spacing: -0.04em;
+				margin: 0 0 22px;
+				max-width: 20ch;
+			}
+
+			.lede {
+				font-size: clamp(17px, 1.9vw, 21px);
+				line-height: 1.4;
+				color: var(--muted);
+				max-width: 62ch;
+				margin: 0;
+			}
+
+			section {
+				padding: clamp(36px, 5vw, 64px) 0;
+				border-top: 1px solid var(--line);
+			}
+
+			h2 {
+				font-size: 13px;
+				font-family: var(--mono);
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: var(--muted);
+				margin: 0 0 22px;
+			}
+
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+				gap: 18px;
+			}
+
+			.card {
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				overflow: hidden;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.card .art {
+				background: var(--sunken);
+				padding: 28px;
+				display: grid;
+				place-items: center;
+			}
+
+			.card .art img {
+				width: min(360px, 100%);
+			}
+
+			.card .body {
+				padding: 22px;
+				display: grid;
+				gap: 10px;
+				flex: 1;
+				align-content: start;
+			}
+
+			.card h3 {
+				margin: 0;
+				font-size: 26px;
+				letter-spacing: -0.03em;
+				line-height: 1;
+			}
+
+			.card h3 a {
+				text-decoration: none;
+			}
+
+			.card h3 a:hover {
+				text-decoration: underline;
+			}
+
+			.card p {
+				margin: 0;
+				color: var(--muted);
+				font-size: 15px;
+			}
+
+			.links {
+				display: flex;
+				gap: 16px;
+				flex-wrap: wrap;
+				font-family: var(--mono);
+				font-size: 12px;
+				margin-top: 6px;
+			}
+
+			.rules {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 0;
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				overflow: hidden;
+				background: var(--card);
+			}
+
+			.rules > div {
+				padding: 22px 24px;
+				border-right: 1px solid var(--line);
+				border-bottom: 1px solid var(--line);
+			}
+
+			.rules h3 {
+				margin: 0 0 8px;
+				font-size: 15px;
+			}
+
+			.rules p {
+				margin: 0;
+				font-size: 14px;
+				color: var(--muted);
+				line-height: 1.5;
+			}
+
+			.tree {
+				margin: 0;
+				padding: 22px 24px;
+				background: var(--sunken);
+				border-radius: var(--radius);
+				overflow-x: auto;
+				font-family: var(--mono);
+				font-size: 13px;
+				line-height: 1.65;
+				color: var(--fg);
+			}
+
+			.tree span {
+				color: var(--muted);
+			}
+
+			footer {
+				padding: clamp(36px, 5vw, 64px) 0 clamp(48px, 6vw, 80px);
+				border-top: 1px solid var(--line);
+			}
+
+			footer .wrap {
+				display: flex;
+				justify-content: space-between;
+				gap: 24px;
+				flex-wrap: wrap;
+			}
+
+			footer p {
+				margin: 0;
+				font-family: var(--mono);
+				font-size: 11px;
+				color: var(--muted);
+				max-width: 70ch;
+				line-height: 1.7;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="top">
+			<div class="wrap">
+				<div class="house"><strong>duckpage</strong> brand</div>
+				<nav>
+					<a href="#brands">Brands</a>
+					<a href="#system">System</a>
+					<a href="#add">Adding a brand</a>
+					<a href="../BRAND.md">House book</a>
+				</nav>
+				<button class="theme" type="button" aria-label="Switch theme">Theme</button>
+			</div>
+		</header>
+
+		<div class="hero">
+			<div class="wrap">
+				<p class="kicker">Brand assets</p>
+				<h1>One house, a mark for every project.</h1>
+				<p class="lede">
+					Each Duckpage project keeps its own mark, its own book and its own folder. This repository is the one place
+					those assets live, and the one place the rules they share live too.
+				</p>
+			</div>
+		</div>
+
+		<section id="brands">
+			<div class="wrap">
+				<h2>Brands</h2>
+				<div class="cards">
+					<div class="card">
+						<div class="art">
+							<img src="../brands/malleus/logo/svg/mark/mark.svg" alt="The Malleus mark" />
+						</div>
+						<div class="body">
+							<h3><a href="../brands/malleus/showcase/">Malleus</a></h3>
+							<p>
+								Local AI, forged. A hammer breaking quantised blocks into something that fits: pink, indigo, one bolt of
+								speed.
+							</p>
+							<div class="links">
+								<a href="../brands/malleus/showcase/">Assets</a>
+								<a href="../brands/malleus/BRAND.md">Book</a>
+								<a href="../brands/malleus/README.md">Index</a>
+							</div>
+						</div>
+					</div>
+					<div class="card">
+						<div class="art">
+							<p style="font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center">
+								The next project goes here.
+							</p>
+						</div>
+						<div class="body">
+							<h3>Add a brand</h3>
+							<p>A folder with the same shape, a book, a builder and a showcase. The steps are in the house book.</p>
+							<div class="links">
+								<a href="../BRAND.md">How to add one</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="system">
+			<div class="wrap">
+				<h2>The shared grammar</h2>
+				<div class="rules">
+					<div>
+						<h3>One mark per project</h3>
+						<p>Drawn once, traced once; every other file is a variant of it. No brand borrows another's mark.</p>
+					</div>
+					<div>
+						<h3>Two grounds</h3>
+						<p>An ink and a paper. No third background, no gradient as a ground.</p>
+					</div>
+					<div>
+						<h3>One field</h3>
+						<p>The gradient lives in the mark and the app icon, never behind type or on a button.</p>
+					</div>
+					<div>
+						<h3>One accent</h3>
+						<p>One coloured thing per piece. If the mark is there, that is usually it.</p>
+					</div>
+					<div>
+						<h3>One unit</h3>
+						<p>u = the short side ÷ 24, a 2u margin, a 24u grid, and type in multiples of it.</p>
+					</div>
+					<div>
+						<h3>Flat and quiet</h3>
+						<p>No shadows, no glows, no emoji. Real commands, real numbers, each with its unit.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="add">
+			<div class="wrap">
+				<h2>Adding a brand</h2>
+				<pre class="tree"><span>brands/</span>
+  &lt;brand&gt;/            <span>one project, one folder, one book</span>
+    BRAND.md          <span>the project's book, authoritative for it</span>
+    README.md         <span>the asset index</span>
+    assets/source/    <span>the masters</span>
+    css/              <span>colours, field, type, helpers</span>
+    logo/             <span>svg/, png/, webp/</span>
+    scripts/          <span>the builder behind npm run build</span>
+    showcase/         <span>every asset on one page</span></pre>
+				<p class="lede" style="margin-top: 20px">
+					Then add the brand to the table in the <a href="../README.md">README</a> and to the cards above, run
+					<code>npm run build</code>, and commit the generated files with the masters.
+				</p>
+			</div>
+		</section>
+
+		<footer>
+			<div class="wrap">
+				<p>
+					Marks: <a href="../LICENSE">CC BY-NC 4.0</a> · CSS and scripts:
+					<a href="../brands/malleus/css/LICENSE">MIT</a> · usage: <a href="../BRAND-USAGE.md">BRAND-USAGE.md</a> ·
+					house book: <a href="../BRAND.md">BRAND.md</a>
+				</p>
+				<p>Built from the masters in each brand's <code>assets/source/</code> by <code>npm run build</code>.</p>
+			</div>
+		</footer>
+
+		<script>
+			const root = document.documentElement;
+			const button = document.querySelector('.theme');
+			const stored = localStorage.getItem('duckpage-theme');
+			if (stored) root.dataset.theme = stored;
+			button.addEventListener('click', () => {
+				const dark = root.dataset.theme
+					? root.dataset.theme === 'dark'
+					: matchMedia('(prefers-color-scheme: dark)').matches;
+				const next = dark ? 'light' : 'dark';
+				root.dataset.theme = next;
+				localStorage.setItem('duckpage-theme', next);
+			});
+		</script>
+	</body>
+</html>
