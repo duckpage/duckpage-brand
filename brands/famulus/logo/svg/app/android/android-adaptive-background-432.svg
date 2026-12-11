@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+<defs>
+<radialGradient id="fieldFull" gradientUnits="userSpaceOnUse" cx="918" cy="102" r="1173"><stop offset="0" stop-color="#cefd47"/><stop offset="0.5" stop-color="#6fd070"/><stop offset="1" stop-color="#00963c"/></radialGradient>
+</defs>
+<g transform="scale(0.423529)"><rect width="1020" height="1020" fill="url(#fieldFull)"/></g>
+</svg>
