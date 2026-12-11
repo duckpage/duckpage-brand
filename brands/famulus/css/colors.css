@@ -1,0 +1,61 @@
+/*
+ * The brand's colours, for everything it makes: the logo, posts and posters, boards, swag and the site.
+ * The values come from the master in assets/source/ and are the same ones the SVGs are built with
+ * (scripts/build-logos.mjs, which stops if the master and these values drift apart).
+ *
+ * Two grounds, three greens, one accent:
+ *   ink and paper        the two grounds
+ *   lime, leaf, green    the field, and the type on it
+ */
+:root {
+	/* the two grounds */
+	--brand-ink: #080628;
+	--brand-paper: #f7f5f2;
+	--brand-white: #ffffff;
+
+	/* the field: lime where the work is handed over, leaf through the middle, green at its deep end */
+	--brand-lime: #cefd47;
+	--brand-leaf: #6fd070; /* the tagline, and running text, on ink */
+	--brand-green: #00963c; /* the wordmark, the accent, the tagline on paper */
+	--brand-green-ink: #017c32; /* running text and small labels on paper, 4.9:1 */
+
+	/* green, the field's deep end, from 50 to 950 */
+	--green-50: #ebf7ef;
+	--green-100: #d6eee0;
+	--green-200: #a8dbbd;
+	--green-300: #75c696;
+	--green-400: #3daf6b;
+	--green-500: #1aa150;
+	--green-600: #00963c;
+	--green-700: #017c32;
+	--green-800: #016429;
+	--green-900: #024d20;
+	--green-950: #023517;
+
+	/* neutral, tinted towards the ink so greys sit next to it without going blue */
+	--neutral-0: #ffffff;
+	--neutral-50: #f7f5f2;
+	--neutral-100: #edeae6;
+	--neutral-200: #d8d4ce;
+	--neutral-300: #b6b1aa;
+	--neutral-400: #8c8781;
+	--neutral-500: #6a6660;
+	--neutral-600: #4c4950;
+	--neutral-700: #34313f;
+	--neutral-800: #211f31;
+	--neutral-900: #14122a;
+	--neutral-950: #080628;
+
+	/*
+	 * The field. It belongs to the mark and to the app icon, never to a ground or to type.
+	 * --field is the square app icon: lime in the top-right corner, a circle of 115% of the side.
+	 * --field-tile is the mark: the master's own run, lime behind the block the pliers hand over.
+	 */
+	--field: radial-gradient(ellipse 115% 115% at 90% 10%, #cefd47 0%, #6fd070 50%, #00963c 100%);
+	--field-tile: radial-gradient(ellipse 87.4% 127.6% at 78.7% 32.3%, #cefd47 0%, #6fd070 50%, #00963c 100%);
+
+	/* the logotype's two inks */
+	--wordmark-ink: var(--brand-green);
+	--tagline-ink: var(--brand-leaf);
+	--tagline-ink-light: var(--brand-green);
+}

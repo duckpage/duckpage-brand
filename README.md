@@ -3,9 +3,10 @@
 Brand assets for the projects of **Duckpage**. Each project keeps its own mark, its own book and its own folder —
 this repository is the one place they live, and the one place the rules they share live too.
 
-| Brand       | What it is                                                        | Assets                                          | Book                                    |
-| ----------- | ----------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
-| **Malleus** | local AI, forged: hammer, quantised blocks, bolt, pink and indigo | [`brands/malleus/`](./brands/malleus/README.md) | [`BRAND.md`](./brands/malleus/BRAND.md) |
+| Brand       | What it is                                                              | Assets                                          | Book                                    |
+| ----------- | ----------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------- |
+| **Malleus** | local AI, forged: hammer, quantised blocks, bolt, pink and indigo       | [`brands/malleus/`](./brands/malleus/README.md) | [`BRAND.md`](./brands/malleus/BRAND.md) |
+| **Famulus** | local AI agents, built for Malleus: pliers handing over a block, greens | [`brands/famulus/`](./brands/famulus/README.md) | [`BRAND.md`](./brands/famulus/BRAND.md) |
 
 The house mark itself is not here yet; when it lands it goes in `brands/duckpage/` like any other brand.
 
@@ -14,7 +15,7 @@ brands/
   <brand>/          one project, one folder, one book
     BRAND.md        the project's brand book, authoritative for that project
     README.md       what is in the folder, file by file
-    assets/source/  the master renders the vectors are traced from
+    assets/source/  the masters the vectors are traced or read from
     css/            colours, the field, the type settings, the helpers
     logo/           svg/, png/ and webp/: icon, mark, lockups, covers, app icons, social
     scripts/        the builder that regenerates logo/ from the masters
@@ -50,7 +51,7 @@ imported by another.
 
 1. Copy the shape of `brands/malleus/`: `BRAND.md`, `README.md`, `assets/source/`, `css/`, `logo/`, `scripts/`,
    `showcase/`.
-2. Put the master renders in `assets/source/` and write `scripts/build-logos.mjs` so `npm run build` regenerates
+2. Put the masters (renders or vectors) in `assets/source/` and write `scripts/build-logos.mjs` so `npm run build` regenerates
    `logo/svg/`, `logo/png/` and `logo/webp/` with no manual steps.
 3. Write the brand book: mark, lockups, colour, type, layout, voice. It wins over the house book for that project.
 4. Add the brand to the table above and to `showcase/index.html`.

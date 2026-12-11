@@ -5,13 +5,13 @@ its own book — and they all answer to the same handful of rules. This is that 
 every brand must ship, and how a new one is added. It is written for agents first.
 
 Each project's book is authoritative for that project: [`brands/malleus/BRAND.md`](./brands/malleus/BRAND.md) for
-Malleus. Where a project book and this one disagree, the project book wins, as long as it doesn't mix or redraw
+Malleus, [`brands/famulus/BRAND.md`](./brands/famulus/BRAND.md) for Famulus. Where a project book and this one disagree, the project book wins, as long as it doesn't mix or redraw
 another brand's marks.
 
 |                |                                                                                     |
 | -------------- | ----------------------------------------------------------------------------------- |
 | House          | Duckpage: the name over the projects, the repository, the licence                   |
-| Project brands | Malleus, and whatever comes next — one folder, one mark, one book each              |
+| Project brands | Malleus, Famulus, and whatever comes next — one folder, one mark, one book each     |
 | Not a brand    | a package name, a repository name, a version. Those follow the project's own naming |
 
 ---
@@ -32,7 +32,7 @@ A brand folder is complete when it has all of these, built from masters by a scr
 
 | Part      | Where                     | What it is                                                             |
 | --------- | ------------------------- | ---------------------------------------------------------------------- |
-| Masters   | `assets/source/`          | the renders the vectors are traced from                                |
+| Masters   | `assets/source/`          | the renders the vectors are traced from, or the vectors themselves     |
 | Builder   | `scripts/build-logos.mjs` | `npm run build` regenerates every file below                           |
 | Icon      | `logo/svg/icon/`          | the full-bleed app icon, the glyph light/dark/mono, each on its ground |
 | Mark      | `logo/svg/mark/`          | the mark alone, and its one-colour artwork                             |

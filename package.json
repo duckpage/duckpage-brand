@@ -21,7 +21,7 @@
 	},
 	"type": "module",
 	"scripts": {
-		"build": "node brands/malleus/scripts/build-logos.mjs",
+		"build": "node brands/malleus/scripts/build-logos.mjs && node brands/famulus/scripts/build-logos.mjs",
 		"preview": "python3 -m http.server 8000",
 		"format": "prettier --write .",
 		"lint": "prettier --check ."
